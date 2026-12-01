@@ -1,0 +1,190 @@
+%-------------------------------------------------------------------------------
+% Software Engineer Intern CV -- Lê Ngọc Tân Hiền (Hien Le)
+%
+% Format: one page, ATS-friendly, same structure as the EngineerProGurus
+% "passed Google" sample (Jake's Resume style). Bullet rule: X-Y-Z
+% (what you did – in what context – with what result).
+%
+% Compile: `npm run cv:build` (tectonic) from the repo root, or pdflatex /
+% xelatex on Overleaf. Output is served at /cv/LeNgocTanHien_Resume_SWE_Intern.pdf.
+% Vietnamese diacritics need the T5 font encoding (vntex), which ships
+% with TeX Live / Overleaf.
+%
+% Still unconfirmed and therefore left out: phone, LinkedIn, major, GPA,
+% expected graduation date, Gonarra public links. Add them only when real.
+%-------------------------------------------------------------------------------
+
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{iftex}
+\ifpdftex
+  % pdfLaTeX: 8-bit Vietnamese via vntex (ships with TeX Live / Overleaf)
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+\else
+  % XeLaTeX / LuaLaTeX / tectonic: Unicode font with full Vietnamese coverage
+  \usepackage{fontspec}
+  \setmainfont{lmroman10-regular.otf}[
+    BoldFont=lmroman10-bold.otf,
+    ItalicFont=lmroman10-italic.otf,
+    BoldItalicFont=lmroman10-bolditalic.otf,
+    SmallCapsFont=lmromancaps10-regular.otf]
+\fi
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+% glyphtounicode is pdfTeX-only; XeTeX/LuaTeX already emit Unicode text.
+\ifpdftex\input{glyphtounicode}\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section headings: small caps with a rule, as in the sample
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Make the PDF text machine-readable for ATS parsers (pdfTeX only)
+\ifpdftex\pdfgentounicode=1\fi
+
+%---------- Custom commands ----------
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+%---------- HEADER ----------
+\begin{center}
+    {\Huge \bfseries Lê Ngọc Tân Hiền} \\ \vspace{1pt}
+    {\small Hien Le \textbar{} Software Engineer Intern \textbar{} Da Nang, Vietnam} \\ \vspace{3pt}
+    \small
+    \href{mailto:lengoctanhien090@gmail.com}{\faEnvelope\ lengoctanhien090@gmail.com} ~
+    \href{https://github.com/lnt-h}{\faGithub\ github.com/lnt-h} ~
+    \href{https://hienlnt.id.vn}{\faGlobe\ hienlnt.id.vn}
+    % LinkedIn: not active yet. Add here once the profile exists.
+\end{center}
+
+%---------- EDUCATION ----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Greenwich}{Da Nang, Vietnam}
+      {Bachelor's degree, final year}{}
+      % Add when confirmed: {Expected Graduation: Mon YYYY} on the right, major and GPA on the second line.
+      \resumeItemListStart
+        \resumeItem{Final-year software engineering student. \textbf{Best subject awards}: Principles of Security (COMP1843, Spring 2025) and Web Programming 1 (COMP1841, Summer 2025).}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%---------- PROJECTS ----------
+\section{Projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{Gonarra -- Audio-first Tour Guide for Da Nang} \textbar{} \emph{Final year project, solo}}{2025 -- Present}
+      \resumeItemListStart
+        \resumeItem{Designing and building a \textbf{location-aware, audio-first mobile companion} that guides international visitors through curated walking stops and local cultural stories in Da Nang.}
+        \resumeItem{Implemented file-based navigation with \textbf{Expo Router} and user authentication with \textbf{Clerk}, in a fully typed \textbf{TypeScript} codebase.}
+        \resumeItem{Own the product end to end: problem research, UX flows, mobile implementation, and iteration on real user feedback.}
+        \resumeItem{\textbf{Technologies:} React Native, Expo, TypeScript, Clerk Auth, Git.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{hienlnt.id.vn -- Personal Engineering Portfolio} \textbar{} \emph{Open source: \href{https://github.com/lnt-h/profolio_hienlnt}{github.com/lnt-h/profolio\_hienlnt}}}{2025 -- Present}
+      \resumeItemListStart
+        \resumeItem{Built an accessible, animation-rich portfolio with \textbf{Next.js App Router} and \textbf{React Server Components}, keeping interactive parts (custom cursor, draggable skill bubbles, curved SVG marquee) in small client islands.}
+        \resumeItem{Integrated the public \textbf{GitHub REST API} on the server with caching and explicit loading / empty / error states instead of hard-coded data.}
+        \resumeItem{Followed \textbf{WCAG 2.2 AA} practices: keyboard navigation, reduced-motion fallbacks, semantic landmarks, and no-JavaScript readability; shipped SEO metadata, sitemap, and Open Graph image generation.}
+        \resumeItem{\textbf{Technologies:} Next.js, React, TypeScript, Tailwind CSS, Motion for React, GitHub API, Vercel.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%---------- EXPERIENCE ----------
+% No verified internship or work history yet. Uncomment and fill when you have one.
+% \section{Experience}
+%   \resumeSubHeadingListStart
+%     \resumeSubheading
+%       {Company name}{Mon YYYY -- Mon YYYY}
+%       {Role, e.g. Backend Engineer Intern}{City, Vietnam}
+%       \resumeItemListStart
+%         \resumeItem{Did X, using Y, which resulted in Z (số liệu cụ thể).}
+%         \resumeItem{\textbf{Technologies:} ...}
+%       \resumeItemListEnd
+%   \resumeSubHeadingListEnd
+
+%---------- HONORS & CERTIFICATIONS ----------
+\section{Honors \& Certifications}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Codelab Challenge -- Mini Hackathon, DevFest Mien Trung 2026}{2026}
+      {Certificate of Appreciation, \href{https://www.facebook.com/Gdgmientrung/posts/1494849352836289}{GDG Mien Trung}}{Da Nang, Vietnam}
+    \resumeSubheading
+      {VSTEP English -- Level B2 (CEFR)}{2024}
+      {Vietnamese Standardized Test of English Proficiency}{}
+  \resumeSubHeadingListEnd
+
+%---------- TECHNICAL SKILLS ----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, JavaScript, HTML/CSS, SQL} \\
+     \textbf{Frameworks \& Libraries}{: React, React Native, Expo, Next.js, Node.js, Tailwind CSS, Motion} \\
+     \textbf{DevOps \& Cloud}{: Git, Linux, Docker, CI/CD, Nginx, AWS fundamentals, Vercel} \\
+     \textbf{Practices}{: REST APIs, Web accessibility (WCAG 2.2), Responsive UI, Agile teamwork} \\
+     \textbf{Languages (spoken)}{: Vietnamese (native), English (VSTEP B2)}
+    }}
+ \end{itemize}
+
+\end{document}

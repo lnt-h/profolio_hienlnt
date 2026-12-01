@@ -66,6 +66,13 @@ export type Credential = {
   image?: { src: string; alt: string };
 };
 
+export type Resume = {
+  label: string;
+  href: string;
+  fileName: string;
+  updated: string;
+};
+
 export type NavigationItem = {
   label: string;
   href: `#${string}`;
@@ -108,6 +115,14 @@ export const profile: Profile = {
   ],
 };
 
+// Compiled from cv/hienlnt-cv.tex (see `npm run cv:build`).
+export const resume: Resume = {
+  label: "Download CV (PDF)",
+  href: "/cv/LeNgocTanHien_Resume_SWE_Intern.pdf",
+  fileName: "LeNgocTanHien_Resume_SWE_Intern.pdf",
+  updated: "December 2026",
+};
+
 export const sourceRepository: SourceRepository = {
   label: "View source",
   mobileLabel: "Source on GitHub",
@@ -134,7 +149,8 @@ export const credentials: readonly Credential[] = [
     kind: "language",
     title: "VSTEP English — Level B2",
     issuer: "Vietnamese Standardized Test of English Proficiency",
-    period: "CEFR B2",
+    period: "2024",
+    detail: "CEFR level B2.",
   },
   {
     id: "greenwich-principles-of-security",

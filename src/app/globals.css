@@ -198,6 +198,9 @@ button { font: inherit; }
 .about-copy p, .about-copy blockquote { margin: 0; }
 .about-lead { font-weight: 800; font-size: clamp(1.25rem, 2.2vw, 2rem); line-height: 1.35; }
 .about-copy blockquote { border-left: 3px solid var(--gold); padding-left: 22px; font-weight: 800; }
+.about-cv { width: max-content; max-width: 100%; border-bottom: 2px solid var(--gold); font-size: clamp(0.95rem, 1.3vw, 1.1rem); font-weight: 800; line-height: 1.4; }
+.about-cv:hover, .about-cv:focus-visible { border-bottom-color: var(--ink); }
+.about-cv-meta { color: var(--muted); font-weight: 600; }
 .about-signoff { display: grid; gap: 4px; width: min(100%, 470px); margin-top: 8px; color: var(--gold-deep); }
 .about-signoff > span { color: var(--muted); font: 600 0.7rem/1 var(--font-geist-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; }
 .credentials { margin-top: 96px; border-top: 1px solid rgb(17 17 17 / 0.14); padding-top: 28px; }
