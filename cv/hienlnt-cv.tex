@@ -141,13 +141,25 @@
       \resumeItemListEnd
 
     \resumeProjectHeading
-      {\textbf{hienlnt.id.vn -- Personal Engineering Portfolio} \textbar{} \emph{Open source: \href{https://github.com/lnt-h/profolio_hienlnt}{github.com/lnt-h/profolio\_hienlnt}}}{2025 -- Present}
+      {\textbf{todo-platform-eks} -- Microservices \& DevOps platform \textbar{} \emph{\href{https://github.com/lnt-h/todo-platform-eks}{github.com/lnt-h/todo-platform-eks}}}{Nov 2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Built an accessible, animation-rich portfolio with \textbf{Next.js App Router} and \textbf{React Server Components}, keeping interactive parts (custom cursor, draggable skill bubbles, curved SVG marquee) in small client islands.}
-        \resumeItem{Integrated the public \textbf{GitHub REST API} on the server with caching and explicit loading / empty / error states instead of hard-coded data.}
-        \resumeItem{Followed \textbf{WCAG 2.2 AA} practices: keyboard navigation, reduced-motion fallbacks, semantic landmarks, and no-JavaScript readability; shipped SEO metadata, sitemap, and Open Graph image generation.}
-        \resumeItem{\textbf{Technologies:} Next.js, React, TypeScript, Tailwind CSS, Motion for React, GitHub API, Vercel.}
+        \resumeItem{Designed a three-service system -- \textbf{Go} todo-service, \textbf{Node.js/Fastify} user-service, \textbf{React + Nginx} frontend -- with a \textbf{PostgreSQL} database per service; every service exposes \texttt{/healthz}, \texttt{/readyz} and Prometheus \texttt{/metrics}, logs JSON and shuts down gracefully.}
+        \resumeItem{Reached \textbf{81\% (Go)} and \textbf{98\% (Node)} unit-test coverage; packaged each service as a multi-stage, non-root \textbf{distroless Docker} image (Go image \textbf{15 MB}) and wired the stack with Docker Compose.}
+        \resumeItem{Built per-service \textbf{GitHub Actions} CI with path filters and a reusable workflow: lint, test, build, \textbf{Trivy} scan that fails on fixable HIGH/CRITICAL CVEs, push to GHCR tagged by git SHA; patched the Nginx base image from \textbf{57 to 0 CVEs}.}
+        \resumeItem{Hardened the repository: gitleaks over the full history, actionlint, actions pinned to commit SHAs, and a branch ruleset requiring pull requests and passing checks.}
+        \resumeItem{\textbf{In progress (public roadmap):} Helm charts on kind, Terraform for VPC/EKS/RDS with GitHub OIDC, ArgoCD GitOps, Prometheus/Grafana observability.}
+        \resumeItem{\textbf{Technologies:} Go, TypeScript, Fastify, React, PostgreSQL, Docker, GitHub Actions, Trivy, gitleaks; Kubernetes, Terraform, ArgoCD (planned).}
       \resumeItemListEnd
+
+      % ---- v1.0 version: uncomment and use INSTEAD of the block above only after
+      % ---- ROADMAP.md phases 4-9 are ticked. Replace the bracketed numbers with real ones.
+      % \resumeItemListStart
+      %   \resumeItem{Provisioned \textbf{AWS EKS}, VPC, RDS Postgres and ECR with \textbf{Terraform}; CI runs fmt/validate/tflint/checkov/plan with Infracost on pull requests and applies on merge with manual approval via GitHub OIDC (no long-lived keys).}
+      %   \resumeItem{Deployed three services with \textbf{Helm} and \textbf{ArgoCD} app-of-apps GitOps (AWS LB Controller, External Secrets, cert-manager); CI image pushes update the gitops repo and sync to \texttt{dev} / \texttt{prod} namespaces.}
+      %   \resumeItem{Observability with \textbf{kube-prometheus-stack}, Grafana golden-signal dashboards, Alertmanager, Loki logs and OpenTelemetry/Tempo traces; canary releases with Argo Rollouts (20/50/100\%) and metric-based auto-rollback.}
+      %   \resumeItem{Supply-chain security: cosign-signed images, Kyverno policies rejecting unsigned or root images, NetworkPolicies; incident drill documented (break -> alert -> rollback in [N] minutes).}
+      %   \resumeItem{\textbf{Technologies:} Go, TypeScript, React, PostgreSQL, Docker, GitHub Actions, Terraform, AWS EKS, Helm, ArgoCD, Prometheus, Grafana, Loki, OpenTelemetry.}
+      % \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
@@ -179,10 +191,10 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: TypeScript, JavaScript, HTML/CSS, SQL} \\
-     \textbf{Frameworks \& Libraries}{: React, React Native, Expo, Next.js, Node.js, Tailwind CSS, Motion} \\
-     \textbf{DevOps \& Cloud}{: Git, Linux, Docker, CI/CD, Nginx, AWS fundamentals, Vercel} \\
-     \textbf{Practices}{: REST APIs, Web accessibility (WCAG 2.2), Responsive UI, Agile teamwork} \\
+     \textbf{Languages}{: TypeScript, JavaScript, Go, SQL, HTML/CSS} \\
+     \textbf{Frameworks \& Libraries}{: React, React Native, Expo, Next.js, Node.js, Fastify, Tailwind CSS} \\
+     \textbf{DevOps \& Cloud}{: Docker, Docker Compose, GitHub Actions, Trivy, Git, Linux, Nginx, AWS fundamentals, Vercel} \\
+     \textbf{Databases \& Practices}{: PostgreSQL, REST APIs, unit testing, web accessibility (WCAG 2.2), Agile teamwork} \\
      \textbf{Languages (spoken)}{: Vietnamese (native), English (VSTEP B2)}
     }}
  \end{itemize}
