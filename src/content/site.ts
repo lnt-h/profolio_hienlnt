@@ -71,6 +71,8 @@ export type Resume = {
   href: string;
   fileName: string;
   updated: string;
+  sourceHref: string;
+  preview: { src: string; alt: string; width: number; height: number };
 };
 
 export type NavigationItem = {
@@ -121,6 +123,14 @@ export const resume: Resume = {
   href: "/cv/LeNgocTanHien_Resume_SWE_Intern.pdf",
   fileName: "LeNgocTanHien_Resume_SWE_Intern.pdf",
   updated: "December 2026",
+  sourceHref: "https://github.com/lnt-h/profolio_hienlnt/blob/main/cv/hienlnt-cv.tex",
+  // Rendered from the PDF with `qlmanage -t -s 1800`; regenerate after `npm run cv:build`.
+  preview: {
+    src: "/images/cv-preview.png",
+    alt: "Preview of Hien Le's one-page software engineer intern CV: education at University of Greenwich, Gonarra and portfolio projects, honors, and technical skills",
+    width: 1272,
+    height: 1800,
+  },
 };
 
 export const sourceRepository: SourceRepository = {
@@ -210,6 +220,7 @@ export const skills: readonly Skill[] = [
 export const navigation: readonly NavigationItem[] = [
   { label: "Home", href: "#home", matchSectionIds: ["home"] },
   { label: "About", href: "#about", matchSectionIds: ["about"] },
+  { label: "CV", href: "#cv", matchSectionIds: ["cv"] },
   { label: "Projects", href: "#projects", matchSectionIds: ["projects"] },
   { label: "More", href: "#skills", matchSectionIds: ["skills", "more"], parentMenu: "more" },
   { label: "Contact", href: "#contact", matchSectionIds: ["contact"] },

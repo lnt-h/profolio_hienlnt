@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "cv:build": "tectonic --outdir public/cv cv/hienlnt-cv.tex && mv public/cv/hienlnt-cv.pdf public/cv/LeNgocTanHien_Resume_SWE_Intern.pdf"
+    "cv:build": "tectonic --outdir public/cv cv/hienlnt-cv.tex && mv public/cv/hienlnt-cv.pdf public/cv/LeNgocTanHien_Resume_SWE_Intern.pdf && qlmanage -t -s 1800 -o public/images public/cv/LeNgocTanHien_Resume_SWE_Intern.pdf && mv public/images/LeNgocTanHien_Resume_SWE_Intern.pdf.png public/images/cv-preview.png"
   },
   "dependencies": {
     "motion": "^14.8.0",

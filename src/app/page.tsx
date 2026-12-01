@@ -10,6 +10,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { KineticMarquee } from "@/components/sections/KineticMarquee";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ResumeSection } from "@/components/sections/ResumeSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
       <main id="main-content">
         <HeroSection />
         <AboutSection />
+        <ResumeSection />
         <ProjectsSection />
         <SkillsSection />
         <KineticMarquee />

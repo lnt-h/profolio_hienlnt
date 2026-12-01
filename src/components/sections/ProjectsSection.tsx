@@ -9,7 +9,7 @@ export function ProjectsSection() {
         <Reveal>
           <div className="projects-header">
             <div>
-              <p className="section-eyebrow">03 / Featured projects</p>
+              <p className="section-eyebrow">04 / Featured projects</p>
               <h2>Work with a reason<br />to exist.</h2>
             </div>
             <p>Projects I have built or am building, with the status and stack stated plainly.</p>

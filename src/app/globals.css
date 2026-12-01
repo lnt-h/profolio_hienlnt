@@ -224,6 +224,28 @@ button { font: inherit; }
 .hienlnt-signature.is-loader .signature-stroke { stroke-width: 6; }
 
 /* Projects */
+.resume { padding: 120px 0 140px; background: var(--bg); }
+.resume-header { margin-bottom: 64px; }
+.resume-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 72px; align-items: start; }
+.resume-frame { position: relative; display: block; border: 1px solid rgb(17 17 17 / 0.72); background: #fff; box-shadow: 0 30px 64px rgb(17 17 17 / 0.14), 13px 15px 0 rgb(17 17 17 / 0.08), 13px 15px 0 1px rgb(17 17 17 / 0.32); transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.resume-frame:hover, .resume-frame:focus-visible { transform: translate3d(-3px, -3px, 0); box-shadow: 0 34px 70px rgb(17 17 17 / 0.18), 16px 18px 0 rgb(17 17 17 / 0.08), 16px 18px 0 1px rgb(17 17 17 / 0.32); }
+.resume-page { display: block; width: 100%; height: auto; }
+.resume-frame-label { position: absolute; top: 12px; right: 12px; padding: 5px 8px; background: var(--ink); color: var(--paper); font: 600 0.62rem/1 var(--font-geist-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.resume-copy { display: grid; gap: 32px; }
+.resume-facts { margin: 0; display: grid; }
+.resume-facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid rgb(17 17 17 / 0.14); }
+.resume-facts > div:last-child { border-bottom: 1px solid rgb(17 17 17 / 0.14); }
+.resume-facts dt { color: var(--muted); font: 600 0.68rem/1.7 var(--font-geist-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.resume-facts dd { margin: 0; font-weight: 700; line-height: 1.5; }
+.resume-facts dd a { border-bottom: 1px solid var(--gold); }
+.resume-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.resume-download, .resume-open { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 800; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+.resume-download { background: var(--ink); color: var(--paper); }
+.resume-download:hover, .resume-download:focus-visible { background: var(--gold-deep); }
+.resume-open { border: 1px solid rgb(17 17 17 / 0.4); }
+.resume-open:hover, .resume-open:focus-visible { border-color: var(--ink); background: rgb(17 17 17 / 0.05); }
+.resume-note { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+
 .projects { position: relative; padding: 140px 0 190px; overflow: hidden; background: var(--bg-deep); }
 .projects-header { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 60px; align-items: end; }
 .projects-header h2 { margin: 14px 0 0; font-size: clamp(3.4rem, 7.5vw, 8rem); line-height: 0.88; letter-spacing: -0.07em; }
@@ -444,6 +466,10 @@ button { font: inherit; }
 .clock { display: flex; gap: 26px; }
 
 @media (max-width: 900px) {
+  .resume { padding: 90px 0 100px; }
+  .resume-header { margin-bottom: 40px; }
+  .resume-grid { grid-template-columns: 1fr; gap: 44px; }
+  .resume-facts > div { grid-template-columns: 100px minmax(0, 1fr); }
   :root { --shell: min(100% - 36px, 760px); }
   .nav-desktop { display: none; }
   .glass-nav { width: min(calc(100% - 28px), 390px); justify-content: space-between; }
