@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Skill } from "@/content/site";
 
 const groupLabels: Record<Skill["group"], string> = {
@@ -15,6 +15,17 @@ export function DraggableSkillField({ skills }: { skills: readonly Skill[] }) {
   const constraintsRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 901px)");
+    const sync = () => setIsDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  const animateField = isDesktop && !reduceMotion;
 
   return (
     <>
@@ -40,14 +51,14 @@ export function DraggableSkillField({ skills }: { skills: readonly Skill[] }) {
               "--skill-y": `${skill.position.y}%`,
               "--float-delay": `${index * -0.37}s`,
             } as CSSProperties}
-            drag={!reduceMotion}
+            drag={animateField}
             dragConstraints={constraintsRef}
             dragElastic={0.12}
-            dragMomentum={!reduceMotion}
+            dragMomentum={animateField}
             dragTransition={{ bounceStiffness: 260, bounceDamping: 24, power: 0.18 }}
-            animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
-            transition={reduceMotion ? undefined : { duration: 5.5 + index * 0.18, repeat: Infinity, ease: "easeInOut", delay: index * -0.37 }}
-            whileHover={reduceMotion ? undefined : { scale: 1.07, y: -5 }}
+            animate={animateField ? { y: [0, -4, 0] } : undefined}
+            transition={animateField ? { duration: 5.5 + index * 0.18, repeat: Infinity, ease: "easeInOut", delay: index * -0.37 } : undefined}
+            whileHover={animateField ? { scale: 1.07, y: -5 } : undefined}
             whileDrag={{ scale: 1.08, zIndex: 8, cursor: "grabbing" }}
             onHoverStart={() => setActiveSkill(skill.id)}
             onHoverEnd={() => setActiveSkill(null)}

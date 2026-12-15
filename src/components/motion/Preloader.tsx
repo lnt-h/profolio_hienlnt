@@ -27,7 +27,7 @@ export function Preloader() {
     let frame = 0;
     const tick = (now: number) => {
       const elapsed = now - startedAt;
-      const ratio = Math.min(elapsed / 1550, 1);
+      const ratio = Math.min(elapsed / 900, 1);
       const eased = 1 - Math.pow(1 - ratio, 3);
       setProgress(Math.round(eased * 100));
       if (ratio < 1) {
@@ -55,7 +55,7 @@ export function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: "-4%" }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           role="dialog"
           aria-label="Portfolio introduction"
         >

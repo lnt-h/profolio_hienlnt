@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { navigation, sourceRepository } from "@/content/site";
 
-const watchedSections = ["home", "about", "projects", "skills", "more", "contact"];
+const watchedSections = ["home", "about", "cv", "projects", "skills", "more", "contact"];
 
 export function FloatingGlassNav() {
   const [active, setActive] = useState("home");

@@ -7,7 +7,7 @@ export function SkillsSection() {
       <div className="site-shell">
         <div className="dark-heading-row">
           <div>
-            <p className="section-eyebrow">04 / Skills &amp; tech</p>
+            <p className="section-eyebrow">05 / Skills &amp; tech</p>
             <h2>Engineering, from<br />code to cloud.</h2>
           </div>
           <p>I build software with the tools needed to develop, package, and deliver it—while growing practical cloud architecture knowledge.</p>

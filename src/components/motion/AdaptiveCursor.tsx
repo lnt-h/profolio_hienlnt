@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useSpring } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type CursorVariant = "default" | "interactive" | "hero" | "hidden";
 type CursorTheme = "light" | "dark";
@@ -14,6 +14,8 @@ export function AdaptiveCursor() {
   const [variant, setVariant] = useState<CursorVariant>("hidden");
   const [theme, setTheme] = useState<CursorTheme>("light");
   const [enabled, setEnabled] = useState(false);
+  const lastVariantRef = useRef<CursorVariant>("hidden");
+  const lastThemeRef = useRef<CursorTheme>("light");
 
   useEffect(() => {
     const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
@@ -21,29 +23,63 @@ export function AdaptiveCursor() {
     updateCapability();
     media.addEventListener("change", updateCapability);
 
+    let rafId = 0;
+    let latestX = 0;
+    let latestY = 0;
+    let fallbackTarget: HTMLElement | null = null;
+
+    const updateFromPoint = () => {
+      rafId = 0;
+      const elementUnderCursor = document.elementFromPoint(latestX, latestY);
+      const target = (elementUnderCursor as HTMLElement | null) || fallbackTarget;
+
+      const themedSection = target?.closest<HTMLElement>("[data-theme], .section-dark");
+      const nextTheme: CursorTheme =
+        themedSection?.dataset.theme === "dark" || themedSection?.classList.contains("section-dark")
+          ? "dark"
+          : "light";
+      if (nextTheme !== lastThemeRef.current) {
+        lastThemeRef.current = nextTheme;
+        setTheme(nextTheme);
+      }
+
+      const nextVariant: CursorVariant = target?.closest("[data-cursor='hero']")
+        ? "hero"
+        : target?.closest("a, button, [data-cursor='interactive']")
+          ? "interactive"
+          : "default";
+      if (nextVariant !== lastVariantRef.current) {
+        lastVariantRef.current = nextVariant;
+        setVariant(nextVariant);
+      }
+    };
+
     const onMove = (event: PointerEvent) => {
       rawX.set(event.clientX);
       rawY.set(event.clientY);
-      
-      // Determine theme under cursor by checking element directly under cursor:
-      const elementUnderCursor = document.elementFromPoint(event.clientX, event.clientY);
-      const target = (elementUnderCursor as HTMLElement) || (event.target as HTMLElement);
-      
-      const themedSection = target?.closest<HTMLElement>("[data-theme], .section-dark");
-      const isDarkSection = themedSection?.dataset.theme === "dark" || themedSection?.classList.contains("section-dark");
-      setTheme(isDarkSection ? "dark" : "light");
-      
-      if (target?.closest("[data-cursor='hero']")) setVariant("hero");
-      else if (target?.closest("a, button, [data-cursor='interactive']")) setVariant("interactive");
-      else setVariant("default");
+      latestX = event.clientX;
+      latestY = event.clientY;
+      fallbackTarget = event.target as HTMLElement | null;
+      if (!rafId) rafId = requestAnimationFrame(updateFromPoint);
     };
-    const onLeave = () => setVariant("hidden");
-    const onEnter = () => setVariant("default");
+    const onLeave = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastVariantRef.current = "hidden";
+      setVariant("hidden");
+    };
+    const onEnter = () => {
+      lastVariantRef.current = "default";
+      setVariant("default");
+    };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     document.documentElement.addEventListener("mouseenter", onEnter);
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       media.removeEventListener("change", updateCapability);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("mouseleave", onLeave);

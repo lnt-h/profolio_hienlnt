@@ -26,9 +26,6 @@ export function ContactExperience() {
         </div>
         <span className="contact-pending">LinkedIn coming soon.</span>
       </div>
-      <div className="chat outgoing typing-bubble reply-wait" aria-hidden="true">
-        <i /><i /><i />
-      </div>
     </div>
   );
 }

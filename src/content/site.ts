@@ -102,7 +102,7 @@ export const profile: Profile = {
   statement: ["I BUILD", "REAL-WORLD", "SOFTWARE."],
   heroIntro: "Software engineering student in Da Nang, building mobile and web apps with TypeScript, React Native, and Next.js.",
   shortBio:
-    "Final-year software engineering student in Da Nang, currently building Gonarra, an audio-first tour guide app for visitors to the city. I work mostly with TypeScript, React Native, and Next.js, and I like shipping things people can actually use.",
+    "Final-year software engineering student at University of Greenwich in Da Nang, currently building Gonarra, an audio-first tour guide app for visitors to the city. I work mostly with TypeScript, React Native, Next.js, and Go, and I like shipping things people can actually use.",
   principle: "Understand the problem first. Then pick the tools.",
   portrait: {
     src: "/images/hien-portrait.jpg",
@@ -201,6 +201,18 @@ export const projects: readonly Project[] = [
       { label: "Figma Prototype", href: "#" },
     ],
   },
+  {
+    id: "todo-platform-eks",
+    title: "todo-platform-eks — Microservices & DevOps Platform",
+    summary:
+      "Three-service system (Go todo-service, Node.js/Fastify user-service, React + Nginx frontend) with per-service PostgreSQL databases, multi-stage distroless Docker images (15 MB Go image), 81% Go / 98% Node test coverage, and GitHub Actions CI with Trivy scanning (57 to 0 Nginx CVEs).",
+    role: "Backend & DevOps Engineer",
+    stack: ["Go", "Fastify", "PostgreSQL", "Docker", "GitHub Actions", "Trivy"],
+    status: "In progress",
+    links: [
+      { label: "GitHub Repository", href: "https://github.com/lnt-h/todo-platform-eks" },
+    ],
+  },
 ];
 
 // Owner-confirmed software, delivery, and cloud inventory.
@@ -209,10 +221,12 @@ export const skills: readonly Skill[] = [
   { id: "react", name: "React", group: "software", icon: "R", context: "Component-driven interfaces", position: { x: 25, y: 47 }, accent: "cyan" },
   { id: "next", name: "Next.js", group: "software", icon: "N", context: "Full-stack web applications", position: { x: 31, y: 11 }, accent: "cyan" },
   { id: "node", name: "Node.js", group: "software", icon: "JS", context: "Server-side JavaScript runtime", position: { x: 12, y: 62 }, accent: "cyan" },
-  { id: "git", name: "Git", group: "engineering", icon: "G", context: "Version control and collaboration", position: { x: 45, y: 36 }, accent: "violet" },
+  { id: "go", name: "Go", group: "software", icon: "GO", context: "Lightweight backend microservices", position: { x: 29, y: 72 }, accent: "cyan" },
+  { id: "postgresql", name: "PostgreSQL", group: "engineering", icon: "PG", context: "Relational data modeling per service", position: { x: 44, y: 14 }, accent: "violet" },
+  { id: "git", name: "Git", group: "engineering", icon: "G", context: "Version control and collaboration", position: { x: 45, y: 39 }, accent: "violet" },
   { id: "linux", name: "Linux", group: "engineering", icon: "L", context: "Development and server environment", position: { x: 48, y: 67 }, accent: "violet" },
-  { id: "docker", name: "Docker", group: "devops", icon: "D", context: "Containerized delivery", position: { x: 62, y: 13 }, accent: "orange" },
-  { id: "cicd", name: "CI/CD", group: "devops", icon: "CI", context: "Automated build and delivery workflows", position: { x: 66, y: 54 }, accent: "orange" },
+  { id: "docker", name: "Docker", group: "devops", icon: "D", context: "Multi-stage distroless containers", position: { x: 62, y: 13 }, accent: "orange" },
+  { id: "cicd", name: "CI/CD", group: "devops", icon: "CI", context: "GitHub Actions, Trivy, automated checks", position: { x: 66, y: 54 }, accent: "orange" },
   { id: "nginx", name: "Nginx", group: "devops", icon: "NX", context: "Web serving and reverse proxy", position: { x: 78, y: 27 }, accent: "orange" },
   { id: "aws", name: "AWS", group: "cloud", icon: "AWS", context: "Cloud platform fundamentals", position: { x: 86, y: 58 }, accent: "gold" },
 ];

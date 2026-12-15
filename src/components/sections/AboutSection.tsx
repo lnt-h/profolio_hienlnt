@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { HienlntSignature } from "@/components/motion/HienlntSignature";
 import { Reveal } from "@/components/motion/Reveal";
-import { credentials, profile, resume } from "@/content/site";
+import { credentials, profile } from "@/content/site";
 
 export function AboutSection() {
   return (
@@ -38,9 +38,6 @@ export function AboutSection() {
             <p className="about-lead">Hi, I&apos;m Hien. I build mobile and web apps, and I&apos;m looking for a software engineering internship or junior role.</p>
             <p>{profile.shortBio}</p>
             <blockquote>{profile.principle}</blockquote>
-            <a className="about-cv" href={resume.href} download={resume.fileName}>
-              {resume.label} <span className="about-cv-meta">· updated {resume.updated}</span>
-            </a>
             <div className="about-signoff">
               <span>Built with intent,</span>
               <HienlntSignature />
