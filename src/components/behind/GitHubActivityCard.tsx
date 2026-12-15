@@ -45,24 +45,59 @@ export async function GitHubActivityCard() {
     );
   }
 
-  const { activity } = result;
+  const { data } = result;
+  const { contributions, latestActivity } = data;
+
   return (
     <article className="personality-card github-card">
-      <span className="card-label">Recent public activity</span>
+      <span className="card-label">GitHub contributions</span>
       <div className="github-profile-row">
-        <Image src={activity.avatarUrl} alt="" width={44} height={44} className="github-avatar" />
-        <div><strong>@{activity.username}</strong><span>Public GitHub profile</span></div>
-      </div>
-      <div className="github-activity-copy">
-        <span className="github-activity-line" aria-hidden="true"><i /></span>
-        <p>{activityLabel(activity)}</p>
-        <h3>{activity.repository}</h3>
-        <div className="github-event-meta">
-          {activity.branch && <span>{activity.branch}</span>}
-          <time dateTime={activity.occurredAt}>{formatActivityDate(activity.occurredAt)}</time>
+        <Image src={data.avatarUrl} alt="" width={44} height={44} className="github-avatar" />
+        <div>
+          <strong>@{data.username}</strong>
+          <span>
+            {contributions
+              ? `${contributions.total.toLocaleString("en")} contributions in the last year`
+              : "Public GitHub profile"}
+          </span>
         </div>
       </div>
-      <a className="card-link" href={activity.repositoryUrl} target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a>
+
+      {contributions && (
+        <div
+          className="github-contrib-grid"
+          role="img"
+          aria-label={`${contributions.total} GitHub contributions in the last year for ${data.username}`}
+        >
+          {contributions.weeks.map((week, weekIdx) => (
+            <div className="github-contrib-week" key={week[0]?.date ?? weekIdx}>
+              {week.map((day) => (
+                <span
+                  key={day.date}
+                  className={`github-contrib-day level-${day.level}`}
+                  title={`${day.date}`}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {latestActivity && (
+        <div className="github-activity-copy">
+          <span className="github-activity-line" aria-hidden="true"><i /></span>
+          <p>{activityLabel(latestActivity)}</p>
+          <h3>{latestActivity.repository}</h3>
+          <div className="github-event-meta">
+            {latestActivity.branch && <span>{latestActivity.branch}</span>}
+            <time dateTime={latestActivity.occurredAt}>{formatActivityDate(latestActivity.occurredAt)}</time>
+          </div>
+        </div>
+      )}
+
+      <a className="card-link" href={latestActivity?.repositoryUrl || data.profileUrl} target="_blank" rel="noreferrer">
+        {latestActivity ? "View repository" : "View GitHub"} <span aria-hidden="true">↗</span>
+      </a>
     </article>
   );
 }
