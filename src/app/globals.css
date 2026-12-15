@@ -16,10 +16,10 @@
   --gold: #dda91a;
   --gold-bright: #f2c04d;
   --gold-deep: #8b6500;
-  --green: #16a34a;
+  --green: #166534;
   --green-dot: #22c55e;
   --on-dark-muted: #9b9eaa;
-  --on-dark-faint: #6b6f7a;
+  --on-dark-faint: #8c919e;
   --blue: #087cf3;
   --spotify: #1ed760;
   --shell: min(100% - 40px, 1380px);
@@ -182,7 +182,7 @@ button { font: inherit; }
 /* About */
 .about { padding: 130px 0 150px; background: var(--paper); }
 .section-heading span, .section-heading h2 { display: block; margin: 0; font-size: clamp(3rem, 6.3vw, 6.4rem); line-height: 0.98; letter-spacing: -0.06em; }
-.section-heading span { color: #aaa7a4; }
+.section-heading span { color: #8d8985; }
 .section-heading h2 { font-weight: 750; }
 .about-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(60px, 8vw, 130px); align-items: center; margin-top: 100px; }
 .portrait-frame { position: relative; isolation: isolate; aspect-ratio: 1 / 1.06; display: grid; place-items: center; border: 1px solid rgb(17 17 17 / 0.72); outline: 1px solid rgb(17 17 17 / 0.2); outline-offset: -10px; background: #d6d1cc; box-shadow: 0 30px 64px rgb(17 17 17 / 0.18), 13px 15px 0 rgb(17 17 17 / 0.08), 13px 15px 0 1px rgb(17 17 17 / 0.32); overflow: hidden; }
@@ -430,7 +430,7 @@ button { font: inherit; }
 /* Contact and footer */
 .contact { min-height: 560px; display: grid; place-items: center; padding: 96px 20px 70px; background: var(--paper); }
 .contact-inner { width: min(700px, 100%); }
-.contact-inner > .section-eyebrow { margin-bottom: 28px; color: #777; }
+.contact-inner > .section-eyebrow { margin-bottom: 28px; color: var(--muted); }
 .contact-conversation { position: relative; min-height: 190px; }
 .chat { width: max-content; max-width: 66%; border-radius: 20px; padding: 13px 17px; font-size: clamp(0.94rem, 1.25vw, 1.08rem); }
 .chat p { margin: 0; }
